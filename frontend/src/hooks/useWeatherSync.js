@@ -1,8 +1,9 @@
 import { useState, useCallback } from 'react';
 import axios from 'axios';
 
-// La URL del BFF es dinámica según el ambiente (VITE_BFF_URL en .env o Vercel settings)
-const BFF_URL = import.meta.env.VITE_BFF_URL || 'http://localhost:5000/api/weather';
+// La URL del Backend es dinámica según el ambiente (VITE_BACKEND_URL en .env o Vercel settings)
+const baseUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+const BFF_URL = `${baseUrl}/api/weather`;
 
 export function useWeatherSync() {
   const [data, setData] = useState(null);
