@@ -1,0 +1,110 @@
+@import "bootstrap/dist/css/bootstrap-grid.min.css";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@300;500;700&display=swap");
+
+:root {
+  /* Paleta Base - Minimalista */
+  --color-bg-base: #0a0a0c;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.6);
+  --color-accent: #00f0ff; /* Resaltes sutiles si es necesario */
+
+  /* Variables Glassmorphism Puro */
+  --glass-bg: rgba(255, 255, 255, 0.03); /* Fondo ultratransparente */
+  --glass-bg-hover: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.1); /* Borde sutil */
+  --glass-border-light: rgba(255, 255, 255, 0.2); /* Reflejo simulado */
+  --glass-blur: 24px;
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+
+  /* Tipografías */
+  --font-main: "Inter", sans-serif;
+  --font-display:
+    "Space Grotesk", sans-serif; /* Para números y datos del sensor */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden; /* Strict no scroll */
+}
+
+/* Adjust layout cleanly for very small screens */
+@media (max-width: 768px) {
+  .app-container {
+    height: 100dvh !important;
+    overflow: hidden !important;
+  }
+}
+
+
+/* Utilidades Glassmorphism (Reutilizables en todo el proyecto) */
+.glass-panel {
+  background: rgba(20, 25, 30, 0.3); /* Mayor transparencia para que no se vea pesado */
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(255, 255, 255, 0.08); /* Borde mucho más sutil */
+  border-top: 1px solid rgba(255, 255, 255, 0.15); 
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); /* Sombra elegante y difusa */
+  border-radius: 18px; /* Radio menos agresivo */
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-panel:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Formulario Glassmorphism */
+.glass-input {
+  background: rgba(10, 15, 20, 0.6) !important;
+  color: #fff !important;
+  border: 1px solid var(--color-accent) !important;
+  backdrop-filter: blur(10px);
+}
+
+.glass-input:focus {
+  background: rgba(10, 15, 20, 0.8) !important;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4) !important;
+  outline: none !important;
+}
+
+.glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+  letter-spacing: 1px;
+}
+
+.glass-input-group-text {
+  background: rgba(10, 15, 20, 0.6) !important;
+  border: 1px solid var(--color-accent) !important;
+  border-right: none !important;
+  color: var(--color-accent) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Ajustes tipográficos */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.data-display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}

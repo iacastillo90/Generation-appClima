@@ -1,0 +1,48 @@
+.bg-video-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 0;
+  overflow: hidden;
+  background-color: #030305;
+  /* Mantenemos el fallback estelar puro CSS por si falla red */
+  background-image: radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.08) 0%, transparent 50%),
+                    radial-gradient(circle at 85% 30%, rgba(200, 50, 255, 0.05) 0%, transparent 50%),
+                    url('data:image/svg+xml;utf8,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="150" cy="50" r="1.5" fill="rgba(255,255,255,0.2)"/><circle cx="80" cy="120" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="180" cy="180" r="1" fill="rgba(0,240,255,0.2)"/></svg>');
+  background-size: cover, cover, 100px 100px;
+}
+
+.bg-video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  /* Overlay oscuro SciFi */
+  background: radial-gradient(circle at center, rgba(10, 10, 12, 0.4) 0%, rgba(5, 5, 8, 0.8) 100%);
+}
+
+.bg-image-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  opacity: 0;
+  /* Transición ultra suave de opacidad y efecto Ken Burns (Zoom in) */
+  transition: opacity 3s ease-in-out, transform 10s linear;
+  transform: scale(1);
+}
+
+/* La imagen activa sube su opacidad y empieza a crecer lentamente simulando video */
+.bg-image-layer.active {
+  opacity: 1;
+  transform: scale(1.08); /* Ken burns zoom */
+  z-index: 2;
+}
